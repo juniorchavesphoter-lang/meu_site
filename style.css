@@ -266,3 +266,56 @@ footer {
   80% { text-shadow: 2px 2px cyan, -2px -2px magenta; }
   100% { text-shadow: 0 0 15px cyan, 0 0 30px cyan; }
 }
+/* ===== Responsividade Timeline ===== */
+@media (max-width: 768px) {
+  .timeline {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-left: 20px;
+  }
+
+  .timeline::before {
+    left: 10px;
+    transform: none;
+    height: 100%;
+  }
+
+  .timeline-item {
+    width: 100%;
+    margin-left: 30px;
+    margin-bottom: 20px;
+    text-align: left;
+  }
+
+  .timeline-item h3,
+  .timeline-item p {
+    text-align: left;
+  }
+}
+
+/* Melhor ainda: deixa grid automático */
+@media (min-width: 769px) {
+  .timeline {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+    position: relative;
+  }
+
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 100%;
+    background: cyan;
+    box-shadow: 0 0 10px cyan;
+  }
+
+  .timeline-item {
+    width: 90%;
+  }
+}
