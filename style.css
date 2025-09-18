@@ -1,19 +1,83 @@
-/* --- Seção Experiência --- */
+/* --- Reset básico --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: #fff;
+  line-height: 1.6;
+
+  /* Fundo principal */
+  background: black url("matrix-bg.gif") repeat;
+
+  /* Fallback se a imagem não existir */
+  background: linear-gradient(135deg, #000000, #0d0d0d, #001a1a);
+
+  animation: neon-bg 10s ease infinite alternate;
+}
+
+/* Animação leve do fundo */
+@keyframes neon-bg {
+  0% { background-color: #000000; }
+  50% { background-color: #001a1a; }
+  100% { background-color: #0d0d0d; }
+}
+
+/* --- Header --- */
+header {
+  text-align: center;
+  padding: 30px 10px;
+}
+
+header img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 2px solid cyan;
+  box-shadow: 0 0 15px cyan;
+}
+
+header h1 {
+  font-size: 2em;
+  color: cyan;
+  text-shadow: 0 0 15px cyan;
+  margin-top: 10px;
+}
+
+header p {
+  font-size: 1em;
+  color: #ddd;
+}
+
+/* --- Títulos das seções --- */
 .section-title {
   text-align: center;
   font-size: 2em;
   color: cyan;
   text-shadow: 0 0 15px cyan;
-  margin-bottom: 40px;
+  margin: 40px 0 20px;
 }
 
-/* Layout mobile (coluna única) */
+/* --- Seção Sobre --- */
+#sobre {
+  max-width: 800px;
+  margin: auto;
+  text-align: center;
+  padding: 20px;
+}
+
+/* --- Timeline Experiência --- */
 .timeline {
   display: flex;
   flex-direction: column;
   gap: 20px;
   position: relative;
   padding-left: 40px;
+  max-width: 900px;
+  margin: auto;
 }
 
 .timeline::before {
@@ -37,7 +101,7 @@
   width: 100%;
 }
 
-/* Layout desktop (duas colunas com linha central) */
+/* --- Layout desktop (duas colunas com linha central) --- */
 @media (min-width: 769px) {
   .timeline {
     display: grid;
@@ -55,7 +119,6 @@
     width: 90%;
   }
 
-  /* Alterna os lados */
   .timeline-item:nth-child(odd) {
     grid-column: 1;
     text-align: right;
@@ -67,4 +130,25 @@
     text-align: left;
     justify-self: start;
   }
+}
+
+/* --- Projetos --- */
+.projetos-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+}
+
+.card {
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid cyan;
+  border-radius: 10px;
+  padding: 20px;
+  width: 200px;
+  text-align: center;
+  box-shadow: 0 0 15px cyan;
 }
