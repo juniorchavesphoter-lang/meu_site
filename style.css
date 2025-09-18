@@ -1,321 +1,70 @@
-/* Reset */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: 'Orbitron', sans-serif;
-  background: #000;
-  color: cyan;
-  overflow-x: hidden;
-}
-
-/* Matrix Canvas sempre no fundo */
-#matrix {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-  background: #000;
-}
-
-/* HUD canto esquerdo */
-.hud {
-  position: fixed;
-  top: 20px;
-  left: 20px;
-  width: 120px;
-  height: 120px;
-  z-index: 10;
-}
-.hud img {
-  width: 100%;
-  filter: drop-shadow(0 0 8px cyan);
-}
-
-/* Foto canto direito */
-.foto {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
-  overflow: hidden;
-  border: 2px solid cyan;
-  box-shadow: 0 0 15px cyan;
-  z-index: 10;
-}
-.foto img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* Cabeçalho */
-header {
+/* --- Seção Experiência --- */
+.section-title {
   text-align: center;
-  margin-top: 150px;
-}
-header h1 {
-  font-size: 2.5em;
-  text-shadow: 0 0 15px cyan, 0 0 30px cyan;
-}
-header p {
-  font-size: 1.2em;
-  margin-top: 10px;
-  opacity: 0.9;
-}
-/* Glitch no cabeçalho */
-header h1.show, 
-header p.show {
-  animation: glitch 1s ease-in-out;
-}
-
-header h1:hover, 
-header p:hover {
-  animation: glitch 0.6s ease-in-out;
-  cursor: default;
-}
-
-/* Seções */
-section {
-  margin: 60px auto;
-  max-width: 900px;
-  padding: 20px;
-  text-align: center;
-}
-h2 {
-  margin-bottom: 20px;
   font-size: 2em;
-  text-shadow: 0 0 10px cyan, 0 0 20px cyan;
-}
-p {
-  line-height: 1.6;
-  color: #9ff;
-}
-
-/* Timeline Experiência */
-.timeline {
-  position: relative;
-  max-width: 1000px;
-  margin: auto;
-}
-.timeline::after {
-  content: '';
-  position: absolute;
-  width: 4px;
-  background-color: cyan;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  margin-left: -2px;
-  box-shadow: 0 0 15px cyan, 0 0 30px cyan;
-  animation: pulseNeon 2s infinite alternate;
-  overflow: hidden;
-}
-/* Partículas subindo pela linha */
-.timeline::before {
-  content: '';
-  position: absolute;
-  width: 6px;
-  height: 20px;
-  background: linear-gradient(to top, cyan, transparent);
-  left: 50%;
-  margin-left: -3px;
-  top: 100%;
-  animation: energyFlow 3s linear infinite;
-}
-
-/* Pulso neon da linha */
-@keyframes pulseNeon {
-  0% { box-shadow: 0 0 5px cyan, 0 0 10px cyan; }
-  50% { box-shadow: 0 0 20px cyan, 0 0 40px cyan; }
-  100% { box-shadow: 0 0 5px cyan, 0 0 10px cyan; }
-}
-
-/* Fluxo de energia subindo */
-@keyframes energyFlow {
-  0% { top: 100%; opacity: 0; }
-  10% { opacity: 1; }
-  100% { top: 0%; opacity: 0; }
-}
-
-
-/* Pulso neon animado */
-@keyframes pulseNeon {
-  0% { box-shadow: 0 0 5px cyan, 0 0 10px cyan; }
-  50% { box-shadow: 0 0 20px cyan, 0 0 40px cyan; }
-  100% { box-shadow: 0 0 5px cyan, 0 0 10px cyan; }
-}
-
-.container {
-  padding: 20px;
-  position: relative;
-  width: 50%;
-}
-.container.left { left: 0; }
-.container.right { left: 50%; }
-.content {
-  padding: 20px;
-  background: rgba(0, 20, 20, 0.8);
-  border: 1px solid cyan;
-  border-radius: 8px;
-  box-shadow: 0 0 15px cyan;
-}
-/* Glitch nos blocos de experiência */
-.timeline .content.show {
-  animation: glitch 1s ease-in-out;
-}
-
-/* Glitch extra ao passar o mouse */
-.timeline .content:hover {
-  animation: glitch 0.6s ease-in-out;
-  cursor: pointer;
-}
-
-.container.left .content { margin-left: 40px; }
-.container.right .content { margin-right: 40px; }
-
-/* Projetos */
-.grid-projetos {
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  flex-wrap: wrap;
-  padding: 20px;
-}
-.card {
-  background: rgba(0, 20, 20, 0.8);
-  padding: 20px;
-  border: 1px solid cyan;
-  border-radius: 8px;
-  box-shadow: 0 0 15px cyan;
-  min-width: 200px;
-  text-align: center;
-  font-weight: bold;
-  transition: transform 0.3s;
-  animation: hologram 3s infinite ease-in-out;
-}
-/* Glitch nos cards quando entram na tela */
-.card.show {
-  animation: glitch 1s ease-in-out;
-}
-
-/* Glitch ao passar o mouse */
-.card:hover {
-  transform: scale(1.1);
-  box-shadow: 0 0 25px cyan, 0 0 50px cyan;
-  animation: glitch 0.5s ease-in-out;
-}
-
-.card:hover {
-  transform: scale(1.1);
-  box-shadow: 0 0 25px cyan, 0 0 50px cyan;
-}
-
-/* Animação holográfica */
-@keyframes hologram {
-  0% { box-shadow: 0 0 10px cyan; transform: scale(1); opacity: 0.8; }
-  50% { box-shadow: 0 0 25px cyan, 0 0 50px cyan; transform: scale(1.05); opacity: 1; }
-  100% { box-shadow: 0 0 10px cyan; transform: scale(1); opacity: 0.8; }
-}
-
-/* Contato */
-#contato a {
   color: cyan;
-  text-decoration: none;
-}
-#contato a:hover {
-  color: white;
-  text-shadow: 0 0 10px cyan;
+  text-shadow: 0 0 15px cyan;
+  margin-bottom: 40px;
 }
 
-/* Footer */
-footer {
-  text-align: center;
-  padding: 20px;
-  opacity: 0.7;
-  font-size: 0.9em;
-}
-/* Efeito de entrada cyberpunk */
-.hidden {
-  opacity: 0;
-  transform: translateY(50px);
-  filter: blur(5px);
-  transition: all 1s ease-out;
+/* Layout mobile (coluna única) */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+  padding-left: 40px;
 }
 
-.show {
-  opacity: 1;
-  transform: translateY(0);
-  filter: blur(0);
-  animation: glitch 1s ease-in-out;
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 20px;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: cyan;
+  box-shadow: 0 0 10px cyan;
 }
 
-/* Glitch digital */
-@keyframes glitch {
-  0% { text-shadow: 2px 2px cyan, -2px -2px magenta; }
-  20% { text-shadow: -2px -2px cyan, 2px 2px magenta; }
-  40% { text-shadow: 2px -2px cyan, -2px 2px magenta; }
-  60% { text-shadow: -2px 2px cyan, 2px -2px magenta; }
-  80% { text-shadow: 2px 2px cyan, -2px -2px magenta; }
-  100% { text-shadow: 0 0 15px cyan, 0 0 30px cyan; }
-}
-/* ===== Responsividade Timeline ===== */
-@media (max-width: 768px) {
-  .timeline {
-    flex-direction: column;
-    align-items: flex-start;
-    padding-left: 20px;
-  }
-
-  .timeline::before {
-    left: 10px;
-    transform: none;
-    height: 100%;
-  }
-
-  .timeline-item {
-    width: 100%;
-    margin-left: 30px;
-    margin-bottom: 20px;
-    text-align: left;
-  }
-
-  .timeline-item h3,
-  .timeline-item p {
-    text-align: left;
-  }
+.timeline-item {
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid cyan;
+  border-radius: 10px;
+  padding: 15px;
+  color: #fff;
+  box-shadow: 0 0 15px cyan;
+  width: 100%;
 }
 
-/* Melhor ainda: deixa grid automático */
+/* Layout desktop (duas colunas com linha central) */
 @media (min-width: 769px) {
   .timeline {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 40px;
-    align-items: start;
-    position: relative;
+    padding-left: 0;
   }
 
   .timeline::before {
-    content: "";
-    position: absolute;
     left: 50%;
-    top: 0;
     transform: translateX(-50%);
-    width: 2px;
-    height: 100%;
-    background: cyan;
-    box-shadow: 0 0 10px cyan;
   }
 
   .timeline-item {
     width: 90%;
+  }
+
+  /* Alterna os lados */
+  .timeline-item:nth-child(odd) {
+    grid-column: 1;
+    text-align: right;
+    justify-self: end;
+  }
+
+  .timeline-item:nth-child(even) {
+    grid-column: 2;
+    text-align: left;
+    justify-self: start;
   }
 }
